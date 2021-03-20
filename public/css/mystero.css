@@ -22,6 +22,9 @@ body #grid .box {
   font-size: 18pt;
   border: 1px solid white;
 }
+body #grid .box:hover {
+  cursor: pointer;
+}
 body #grid .box.opened {
   z-index: -1;
 }

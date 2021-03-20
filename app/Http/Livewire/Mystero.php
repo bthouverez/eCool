@@ -29,7 +29,6 @@ class Mystero extends Component
             if($file[0] != '.')
                 $this->IMAGES[] = '/img/mystero/'.$file;
 
-        $this->IMAGES = ['/img/mystero/lion.jpg'];
         shuffle($this->IMAGES);
         $this->image = array_pop($this->IMAGES);
         $this->longueur = 700;
@@ -48,6 +47,7 @@ class Mystero extends Component
 
     public function reveal() {
         $this->show_grid = false;
+        $this->number_text = '';
         if(empty($this->IMAGES))
             $this->number_text = 'No more images! Thank you for playing Mystero !';
     }
@@ -56,6 +56,7 @@ class Mystero extends Component
         $this->show_grid = true;
         $this->image = array_pop($this->IMAGES);
         $this->box_opened = [];
+        $this->number_text = 'Waiting for a box to be opened ...';
     }
 
     public function render()

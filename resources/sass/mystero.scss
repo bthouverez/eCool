@@ -25,6 +25,9 @@ body {
             font-size: 18pt;
             border: 1px solid white;
         }
+        .box:hover {
+            cursor: pointer;
+        }
         .box.opened {
             z-index: -1;
         }

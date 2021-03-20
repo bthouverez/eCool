@@ -11,7 +11,10 @@
 </head>
 <body>
 
-    @livewire('navigation-menu')
+    @auth
+        @livewire('navigation-menu')
+    @endauth
+
     @yield('content')
     @livewireScripts
 </body>

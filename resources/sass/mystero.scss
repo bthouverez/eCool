@@ -1,0 +1,21 @@
+$color: rgb(255,127, 0);
+$colorCaseCachee: rgb(255, 100, 100);
+
+body {
+    table .td {
+        border: 1px solid white;
+        color: white;
+        text-align: center;
+        vertical-align: middle;
+        background-color: red;
+    }
+    table {
+        margin: auto;
+    }
+    #imgContainer {
+        margin: auto;
+        img {
+
+        }
+    }
+}

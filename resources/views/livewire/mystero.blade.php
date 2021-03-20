@@ -1,39 +1,56 @@
 <div>
-    <div>
-        <label for="lignes">lignes</label>
-        <input type="number" wire:model="nb_lignes" />
-        <label for="colonnes">colonnes</label>
-        <input type="number" wire:model="nb_colonnes" />
+    <div id="mystero_header">
+        <div>
+            <label for="lignes">Rows : </label>
+            <input id="lignes" type="number" wire:model="nb_lignes" />
+            <label for="colonnes">Columns : </label>
+            <input id="colonnes" type="number" wire:model="nb_colonnes" />
+            <label for="longueur">Width : </label>
+            <input id="longueur" type="number" wire:model="longueur" />
+            <button class="btn btn-primary" wire:click='reveal'>Reveal</button>
+            <button class="btn btn-primary" wire:click='next' {{ empty($IMAGES) ? 'disabled' : '' }}>Next</button>
+        </div>
     </div>
-
     <div id="imgContainer" style="
         width: {{ $longueur }}px;
         height: {{ $hauteur }}px;
-        background: url('{{$image}}');
-         "
+        "
     >
         <img
             src="{{ $image }}"
             alt="image mystere"
             width="{{ $longueur }}"
-            height="{{ $hauteur }}";
+            height="{{ $hauteur }}"
         >
     </div>
-    <table class="table"
+    @if($show_grid)
+    <div id="grid"
            style="
                width: {{ $longueur }}px;
                height: {{ $hauteur }}px;
-               margin-top: -{{ $hauteur }}px;
+           margin-top: -{{ $hauteur }}px;
                "
     >
-        @foreach(range(0, $nb_lignes-1) as $l)
-            <tr>
-            @foreach(range(0, $nb_colonnes-1) as $c)
-                <td class="td">
-                         {{ $l*$nb_colonnes+$c+1 }}
-                </td>
-            @endforeach
-            </tr>
+        @foreach(range(0, $nb_lignes*$nb_colonnes-1) as $i)
+            <div class="box
+                @foreach($box_opened as $box)
+                 @if($box == $i+1)
+                    {{ 'opened' }}
+                    @break
+                 @endif
+                @endforeach
+                "
+                style="
+                    width: {{ $longueur_case }}px;
+                    height: {{ $hauteur_case }}px;
+                "
+                 wire:click="$emit('boxClicked', {{ $i+1 }})">
+                {{ $i+1 }}
+            </div>
         @endforeach
-    </table>
+    </div>
+    @endif
+    <div id="mystero_footer">
+        <h2>{{ $number_text }}</h2>
+    </div>
 </div>

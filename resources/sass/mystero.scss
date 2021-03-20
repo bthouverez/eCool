@@ -1,16 +1,33 @@
-$color: rgb(255,127, 0);
+$boxColor: #6875F5;
 $colorCaseCachee: rgb(255, 100, 100);
 
 body {
-    table .td {
-        border: 1px solid white;
-        color: white;
-        text-align: center;
-        vertical-align: middle;
-        background-color: red;
+    h2 {
+        font-size: 22pt;
     }
-    table {
+    #mystero_header {
+        text-align: center;
+        margin: 25px 0;
+        input {
+            width: 70px;
+            text-align: center;
+        }
+    }
+    #grid {
         margin: auto;
+        display: flex;
+        flex-wrap: wrap;
+        .box {
+            display: flex;
+            background: $boxColor;
+            align-items: center;
+            justify-content: center;
+            font-size: 18pt;
+            border: 1px solid white;
+        }
+        .box.opened {
+            z-index: -1;
+        }
     }
     #imgContainer {
         margin: auto;
@@ -18,4 +35,17 @@ body {
 
         }
     }
+
+    #mystero_footer {
+        margin-top: 25px;
+        text-align: center;
+    }
+
+    //table .td {
+    //    border: 1px solid white;
+    //    color: white;
+    //    text-align: center;
+    //    vertical-align: middle;
+    //    background-color: red;
+    //}
 }

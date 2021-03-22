@@ -2,11 +2,14 @@
 
 namespace App\Http\Livewire;
 
+use App\Models\PexelsClient;
 use Livewire\Component;
 use NumberFormatter;
 
 class Mystero extends Component
 {
+    public $WITH_PEXELS = false;
+
     public $image;
     public $nb_lignes;
     public $nb_colonnes;
@@ -24,10 +27,20 @@ class Mystero extends Component
 
     public function mount()
     {
-        $tab = scandir(public_path().'/img/mystero');
-        foreach($tab as $file)
-            if($file[0] != '.')
-                $this->IMAGES[] = '/img/mystero/'.$file;
+        if($this->WITH_PEXELS) {
+            $pexels = new PexelsClient('563492ad6f91700001000001fc445b5459bd4c8e8bda437d4d57531c');
+            $response = $pexels->search('fruits');
+            $photos = json_decode($response->getBody())->photos;
+            foreach ($photos as $photo) {
+                $this->IMAGES[] = $photo->src->original;
+            }
+        } else {
+            $tab = scandir(public_path().'/img/mystero');
+            foreach($tab as $file)
+                if($file[0] != '.')
+                    $this->IMAGES[] = '/img/mystero/'.$file;
+        }
+
 
         shuffle($this->IMAGES);
         $this->image = array_pop($this->IMAGES);
@@ -61,7 +74,10 @@ class Mystero extends Component
 
     public function render()
     {
-        $imsize = getimagesize(public_path().$this->image);
+        if($this->WITH_PEXELS)
+            $imsize = getimagesize($this->image);
+        else
+            $imsize = getimagesize(public_path().$this->image);
         $this->hauteur = $this->longueur * $imsize[1] / $imsize[0];
         $this->longueur_case = $this->longueur / $this->nb_colonnes;
         $this->hauteur_case = $this->hauteur / $this->nb_lignes;

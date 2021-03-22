@@ -52,5 +52,10 @@
     @endif
     <div id="mystero_footer">
         <h2>{{ $number_text }}</h2>
+            @if($WITH_PEXELS)
+                <p>Photos provided by <a href="https://www.pexels.com">Pexels</a></p>
+            @endif
+        </a>
+
     </div>
 </div>

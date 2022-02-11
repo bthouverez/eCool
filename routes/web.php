@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DistancielController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +17,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/enseignement', [DistancielController::class, 'index'])->name('distanciel');
 
 Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
     return view('dashboard');

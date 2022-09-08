@@ -1,7 +1,6 @@
 <?php
 
-use App\Http\Controllers\Collecte\CollectController;
-use App\Http\Controllers\Collecte\EnvelopeController;
+use App\Http\Controllers\DistancielController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,31 +14,25 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function() { return redirect('/dashboard'); });
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/enseignement', [DistancielController::class, 'index'])->name('distanciel');
+
+Route::middleware(['auth:sanctum', 'verified'])->get('/dashboard', function () {
+    return view('dashboard');
+})->name('dashboard');
 
 
+Route::middleware(['auth:sanctum', 'verified'])->get('/mystero', function () {
+    return view('pages.mystero');
+})->name('mystero');
 
 
-Route::middleware([
-    'auth:sanctum',
-    config('jetstream.auth_session'),
-    'verified'
-])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
-
-// Collecte
-    Route::resource('/envelopes', EnvelopeController::class);
-    Route::get('/check', [CollectController::class, 'check']);
-    Route::get('/generatedata', [CollectController::class, 'generatedata']);
-    Route::get('/semaines', [CollectController::class, 'weeks']);
-    Route::get('/periode/{period}/semaine/{week}', [CollectController::class, 'blocs']);
-    Route::get('/blocs/{bloc}', [CollectController::class, 'collect']);
-    Route::post('/collect/{bloc}', [CollectController::class, 'storeCollect']);
-
-    Route::get('/mystero', function () {
-        return view('mystero.index');
-    })->name('mystero');
-
+Route::get('/register', function() {
+    return redirect('/login');
+});
+Route::post('/register', function() {
+    return redirect('/login');
 });

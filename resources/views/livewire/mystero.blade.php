@@ -24,15 +24,15 @@
         >
     </div>
     @if($show_grid)
-    <div id="grid"
-           style="
+        <div id="grid"
+             style="
                width: {{ $longueur }}px;
                height: {{ $hauteur }}px;
            margin-top: -{{ $hauteur }}px;
                "
-    >
-        @foreach(range(0, $nb_lignes*$nb_colonnes-1) as $i)
-            <div class="box
+        >
+            @foreach(range(0, $nb_lignes*$nb_colonnes-1) as $i)
+                <div class="box
                 @foreach($box_opened as $box)
                  @if($box == $i+1)
                     {{ 'opened' }}
@@ -40,22 +40,21 @@
                  @endif
                 @endforeach
                 "
-                style="
+                     style="
                     width: {{ $longueur_case }}px;
                     height: {{ $hauteur_case }}px;
                 "
-                 wire:click="$emit('boxClicked', {{ $i+1 }})">
-                {{ $i+1 }}
-            </div>
-        @endforeach
-    </div>
+                     wire:click="$emit('boxClicked', {{ $i+1 }})">
+                    {{ $i+1 }}
+                </div>
+            @endforeach
+        </div>
     @endif
     <div id="mystero_footer">
         <h2>{{ $number_text }}</h2>
-            @if($WITH_PEXELS)
-                <p>Photos provided by <a href="https://www.pexels.com">Pexels</a></p>
-            @endif
-        </a>
+        @if($WITH_PEXELS)
+            <p>Photos provided by <a href="https://www.pexels.com">Pexels</a></p>
+        @endif
 
     </div>
 </div>

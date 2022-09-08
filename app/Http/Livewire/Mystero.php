@@ -2,7 +2,6 @@
 
 namespace App\Http\Livewire;
 
-use App\Models\PexelsClient;
 use Livewire\Component;
 use NumberFormatter;
 

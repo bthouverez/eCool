@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/mbeche.iml" filepath="$PROJECT_DIR$/.idea/mbeche.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/Mbeche.iml" filepath="$PROJECT_DIR$/.idea/Mbeche.iml" />
     </modules>
   </component>
 </project>

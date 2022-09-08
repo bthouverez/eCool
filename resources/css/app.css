@@ -1,3 +1,53 @@
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+button {
+    @apply bg-violet-500 hover:bg-purple-500 active:bg-purple-600 focus:outline-none focus:ring focus:ring-purple-300
+    py-3 px-5 m-4 rounded-xl text-xl  hover:text-white;
+}
+
+.envelope {
+    width: 400px; min-height: 100px;
+    @apply border border-solid border-black rounded p-4 m-2 text-center hover:cursor-pointer;
+}
+
+/*Mystero*/
+body h2 {
+    font-size: 22pt;
+}
+body #mystero_header {
+    text-align: center;
+    margin: 25px 0;
+}
+body #mystero_header input {
+    width: 70px;
+    text-align: center;
+}
+body #grid {
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+}
+body #grid .box {
+    display: flex;
+    background: #6875F5;
+    align-items: center;
+    justify-content: center;
+    font-size: 18pt;
+    border: 1px solid white;
+}
+body #grid .box:hover {
+    cursor: pointer;
+}
+body #grid .box.opened {
+    z-index: -1;
+}
+body #imgContainer {
+    margin: auto;
+}
+body #mystero_footer {
+    margin-top: 25px;
+    text-align: center;
+}

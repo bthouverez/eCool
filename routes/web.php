@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function() { return redirect('/dashboard'); });
+Route::get('/', function() { return redirect('/semaines'); });
+//Route::get('/', function() { return redirect('/dashboard'); });
 
 Route::get('/enseignement', [DistancielController::class, 'index'])->name('distanciel');
 

@@ -23,14 +23,6 @@ Route::middleware([
         return view('dashboard');
     })->name('dashboard');
 
-// Collecte
-    Route::resource('/envelopes', EnvelopeController::class);
-    Route::get('/check', [CollectController::class, 'check']);
-    Route::get('/generatedata', [CollectController::class, 'generatedata']);
-    Route::get('/semaines', [CollectController::class, 'weeks']);
-    Route::get('/periode/{period}/semaine/{week}', [CollectController::class, 'blocs']);
-    Route::get('/blocs/{bloc}', [CollectController::class, 'collect']);
-    Route::post('/collect/{bloc}', [CollectController::class, 'storeCollect']);
 
     Route::get('/mystero', function () {
         return view('mystero.index');
@@ -44,3 +36,12 @@ Route::middleware([
     });
 
 });
+
+// Collecte
+Route::resource('/envelopes', EnvelopeController::class);
+Route::get('/check', [CollectController::class, 'check']);
+Route::get('/generatedata', [CollectController::class, 'generatedata']);
+Route::get('/semaines', [CollectController::class, 'weeks']);
+Route::get('/periode/{period}/semaine/{week}', [CollectController::class, 'blocs']);
+Route::get('/blocs/{bloc}', [CollectController::class, 'collect']);
+Route::post('/collect/{bloc}', [CollectController::class, 'storeCollect']);

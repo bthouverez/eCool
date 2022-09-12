@@ -31,9 +31,6 @@ Route::middleware([
     Route::get('/periode/{period}/semaine/{week}', [CollectController::class, 'blocs']);
     Route::get('/blocs/{bloc}', [CollectController::class, 'collect']);
     Route::post('/collect/{bloc}', [CollectController::class, 'storeCollect']);
-    Route::middleware(['auth:sanctum', 'verified'])->get('/mystero', function () {
-        return view('pages.mystero');
-    })->name('mystero');
 
     Route::get('/mystero', function () {
         return view('mystero.index');

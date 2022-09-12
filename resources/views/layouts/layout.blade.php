@@ -9,11 +9,12 @@
         <!-- Fonts -->
         <link href="https://fonts.bunny.net/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
-        @if(env('APP_ENV') == 'local')
-            @vite('resources/css/app.css')
-        @else
-            <link href="/app.css" rel="stylesheet">
-        @endif
+{{--        @if(env('APP_ENV') == 'local')--}}
+{{--            @vite('resources/css/app.css')--}}
+{{--        @else--}}
+        <link href="/app.css" rel="stylesheet">
+        <script type="module" src="/js/app.js"></script>
+{{--        @endif--}}
         <style>
             body {
                 font-family: 'Nunito', sans-serif;

@@ -11,11 +11,12 @@
         <link rel="stylesheet" href="https://fonts.bunny.net/css2?family=Nunito:wght@400;600;700&display=swap">
 
         <!-- Scripts -->
-        @if(env('APP_ENV') == 'local')
-            @vite(['resources/css/app.css', 'resources/js/app.js'])
-        @else
-            <link href="/app.css" rel="stylesheet">
-        @endif
+{{--        @if(env('APP_ENV') == 'local')--}}
+{{--            @vite(['resources/css/app.css', 'resources/js/app.js'])--}}
+{{--        @else--}}
+        <link href="/app.css" rel="stylesheet">
+        <script type="module" src="/js/app.js"></script>
+{{--        @endif--}}
     </head>
     <body>
         <div class="font-sans text-gray-900 antialiased">

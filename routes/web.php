@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function() { return redirect('/semaines'); });
-//Route::get('/', function() { return redirect('/dashboard'); });
+//Route::get('/', function() { return redirect('/semaines'); });
+Route::get('/', function() { return redirect('/dashboard'); });
 
 Route::get('/enseignement', [DistancielController::class, 'index'])->name('distanciel');
 
@@ -36,13 +36,14 @@ Route::middleware([
         return redirect('/login');
     });
 
+    // Collecte
+    Route::resource('/envelopes', EnvelopeController::class);
+    Route::get('/check', [CollectController::class, 'check']);
+    Route::get('/generatedata', [CollectController::class, 'generatedata']);
+    Route::get('/semaines', [CollectController::class, 'weeks']);
+    Route::get('/periode/{period}/semaine/{week}', [CollectController::class, 'blocs']);
+    Route::get('/blocs/{bloc}', [CollectController::class, 'collect']);
+    Route::post('/collect/{bloc}', [CollectController::class, 'storeCollect']);
+
 });
 
-// Collecte
-Route::resource('/envelopes', EnvelopeController::class);
-Route::get('/check', [CollectController::class, 'check']);
-Route::get('/generatedata', [CollectController::class, 'generatedata']);
-Route::get('/semaines', [CollectController::class, 'weeks']);
-Route::get('/periode/{period}/semaine/{week}', [CollectController::class, 'blocs']);
-Route::get('/blocs/{bloc}', [CollectController::class, 'collect']);
-Route::post('/collect/{bloc}', [CollectController::class, 'storeCollect']);

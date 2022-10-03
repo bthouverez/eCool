@@ -14,8 +14,10 @@
             <hr class=" border-gray-800">
         <ul class="p-2">
             @for($ii = 0; $ii < $weeks[$period]; $ii++)
+                @php($week_done = !in_array(0, App\Models\Collect\Bloc::where('period', $period+1)->where('week', $ii+1)->get()->map->is_stored->toArray()))
                 <a href="/periode/{{ $period+1 }}/semaine/{{ $ii+1 }}"
-                class="hover:text-purple-500">
+                class="hover:text-purple-500
+                {{ $week_done ? 'line-through' : '' }}">
                     <li class="p-2">Semaine {{ $ii+1 }}</li>
                 </a>
             @endfor

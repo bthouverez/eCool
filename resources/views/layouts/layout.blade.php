@@ -6,6 +6,8 @@
 
         <title>@yield('title')</title>
 
+        @livewireStyles
+        <link rel="stylesheet" href="https://unpkg.com/flowbite@1.5.3/dist/flowbite.min.css" />
         <!-- Fonts -->
         <link href="https://fonts.bunny.net/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -26,5 +28,7 @@
 {{--                @livewire('navigation-menu')--}}
                 @yield('main')
         </div>
+        @livewireScripts
+        <script src="https://unpkg.com/flowbite@1.5.3/dist/flowbite.js"></script>
     </body>
 </html>

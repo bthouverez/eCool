@@ -19,9 +19,9 @@ body h2 {
 }
 body #mystero_header {
     text-align: center;
-    margin: 25px 0;
+    padding: 25px 0;
 }
-body #mystero_header input {
+body #mystero_header input[type=number] {
     width: 70px;
     text-align: center;
 }

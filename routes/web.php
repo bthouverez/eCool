@@ -25,9 +25,10 @@ Route::middleware([
     })->name('dashboard');
 
 
-    Route::get('/mystero', function () {
-        return view('mystero.index');
-    })->name('mystero');
+//    Route::get('/mystero', function () {
+//        return view('mystero.index');
+//    })->name('mystero');
+    Route::get('/mystero', \App\Http\Livewire\Mystero::class)->name('mystero');
 
     Route::get('/register', function() {
         return redirect('/login');

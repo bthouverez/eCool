@@ -80,6 +80,8 @@ class Mystero extends Component
         $this->hauteur = $this->longueur * $imsize[1] / $imsize[0];
         $this->longueur_case = $this->longueur / $this->nb_colonnes;
         $this->hauteur_case = $this->hauteur / $this->nb_lignes;
-        return view('livewire.mystero');
+        return view('livewire.mystero')
+            ->extends('layouts.layout')
+            ->section('main');
     }
 }

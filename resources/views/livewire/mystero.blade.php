@@ -1,21 +1,27 @@
 <div>
     <div id="mystero_header">
         <div>
-            <label for="lignes">Rows : </label>
+            <label for="lignes" class="mb-2 text-sm font-medium text-gray-900 dark:text-gray-300">Rows : </label>
             <input id="lignes" type="number" wire:model="nb_lignes" />
-            <label for="colonnes">Columns : </label>
+            <label for="colonnes" class="mb-2 text-sm font-medium text-gray-900 dark:text-gray-300">Columns : </label>
             <input id="colonnes" type="number" wire:model="nb_colonnes" />
-            <label for="longueur">Width : </label>
-            <input id="longueur" type="number" wire:model="longueur" />
+{{--            <label for="longueur">Width : </label>--}}
+{{--            <input id="longueur" type="number" wire:model="longueur" />--}}
             <button class="btn btn-primary" wire:click='reveal'>Reveal</button>
             <button class="btn btn-primary" wire:click='next' {{ empty($IMAGES) ? 'disabled' : '' }}>Next</button>
+
+            <label for="default-range" class="block mb-2 text-sm font-medium text-gray-900 dark:text-gray-300">Grid size ({{ $longueur }})</label>
+            <input id="default-range" type="range" wire:model="longueur"
+                   min="300" max="1500"
+                   class="w-80 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer dark:bg-gray-700">
+
+
         </div>
     </div>
     <div id="imgContainer" style="
         width: {{ $longueur }}px;
         height: {{ $hauteur }}px;
-        "
-    >
+        ">
         <img
             src="{{ $image }}"
             alt="image mystere"

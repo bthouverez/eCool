@@ -23,11 +23,20 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
 
-        $u = new User();
-        $u->email = 'marion.beche@gmail.com';
-        $u->name = 'Yuli';
-        $u->password = Hash::make('955838doliE');
-        $u->save();
+        if(env('APP_DEMO')) {
+            $u = new User();
+            $u->email = 'test@mail.com';
+            $u->name = 'Test';
+            $u->password = Hash::make(env('DB_PASSWORD'));
+            $u->save();
+
+        } else {
+            $u = new User();
+            $u->email = 'marion.beche@gmail.com';
+            $u->name = 'Yuli';
+            $u->password = Hash::make('955838doliE');
+            $u->save();
+        }
 
 
         $this->call(NotionsSeeder::class);

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Collecte\CollectController;
 use App\Http\Controllers\Collecte\EnvelopeController;
 use App\Http\Controllers\DistancielController;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -11,7 +12,13 @@ use Illuminate\Support\Facades\Route;
 */
 
 //Route::get('/', function() { return redirect('/semaines'); });
-Route::get('/', function() { return redirect('/dashboard'); });
+Route::get('/', function() {
+    if(env('APP_DEMO')) {
+        Auth::login(User::first());
+        return redirect(route('mystero'));
+    }
+    return redirect('/dashboard');
+});
 
 Route::get('/enseignement', [DistancielController::class, 'index'])->name('distanciel');
 
